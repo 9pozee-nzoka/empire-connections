@@ -1,17 +1,18 @@
-# subscription/utils.py
-import pywifi
 import time
+import pywifi
+from pywifi import const, Profile
+
 
 def scan_networks():
     wifi = pywifi.PyWiFi()
     interfaces = wifi.interfaces()
     if not interfaces:
-        # No Wi‑Fi adapter found or accessible
+        # No Wi-Fi adapter found
         return []
 
     iface = interfaces[0]
     iface.scan()
-    time.sleep(2)  # Wait 2–8 seconds for scan to complete :contentReference[oaicite:1]{index=1}
+    time.sleep(2)  # wait for scan
 
     networks = []
     seen = set()
@@ -26,14 +27,16 @@ def scan_networks():
     return networks
 
 
-# subscription/utils.py
-from pywifi import const, Profile
-
 def connect_to_network(ssid, password):
     wifi = pywifi.PyWiFi()
-    iface = wifi.interfaces()[0]
+    interfaces = wifi.interfaces()
+    if not interfaces:
+        return False  # No adapter available
+
+    iface = interfaces[0]
     iface.disconnect()
     time.sleep(1)
+
     profile = Profile()
     profile.ssid = ssid
     profile.auth = const.AUTH_ALG_OPEN
@@ -44,6 +47,5 @@ def connect_to_network(ssid, password):
     iface.remove_all_network_profiles()
     tmp_profile = iface.add_network_profile(profile)
     iface.connect(tmp_profile)
-    time.sleep(5)  # adjust timeout
+    time.sleep(20)  # wait for connection
     return iface.status() == const.IFACE_CONNECTED
-

@@ -9,6 +9,7 @@ app_name = 'subscription'
 urlpatterns = [
     path('', views.welcome, name='welcome'),
     path('dashboard/', views.dashboard, name='dashboard'),
+    path('mpesa/callback/', views.mpesa_callback, name='mpesa_callback'),
     path('plans/', views.plans, name='plans'),
     path('register/', views.register, name='register'),
     path('view_profile/', views.profile_view, name='view-profile'),

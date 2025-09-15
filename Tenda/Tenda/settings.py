@@ -11,8 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 import os
 
-import django_heroku
-django_heroku.settings(locals())
+
 
 from pathlib import Path
 
@@ -29,14 +28,12 @@ SECRET_KEY = os.getenv("SECRET_KEY", "fallback-secret-key")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = ['empire-connections.onrender.com']
+ALLOWED_HOSTS = ['*']
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 import dj_database_url
-DATABASES = {
-    'default': dj_database_url.config(default=os.getenv("DATABASE_URL"))
-}
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -48,9 +45,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'subscription.apps.SubscriptionConfig',
     'mpesa',
-    'mpesa_api.core',
+   # 'mpesa_api.core',
     'rangefilter',
     'rest_framework',
+    'django_daraja',
 
 ]
 
@@ -88,12 +86,12 @@ WSGI_APPLICATION = 'Tenda.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default='sqlite:///db.sqlite3',  # fallback for local dev
+        conn_max_age=600,
+        ssl_require=False
+    )
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

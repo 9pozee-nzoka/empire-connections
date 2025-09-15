@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'subscription.apps.SubscriptionConfig',
     'mpesa',
+    'django_daraja',
     'mpesa_api.core',
     'rangefilter',
 
